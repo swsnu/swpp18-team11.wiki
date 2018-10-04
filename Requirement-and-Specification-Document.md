@@ -65,7 +65,7 @@
   3. The **customer** clicks the **finish button**.
 * Acceptance test: 
 
-Feature 5
+### Feature 5
 * Title: Manage orders
 * Actors: Clerk 
 * Scenario: 
