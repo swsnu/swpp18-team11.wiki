@@ -32,7 +32,25 @@
       3. **price**
       4. **other characteristics**(e.g. spiciness, manager's recommendations, etc)  
   3. <U>WHEN</U> the customer  selects one of the **menus**, <U>THEN</U> a popup opens to specify the order.
-* Acceptance test: 
+* Acceptance test:  
+```
+Feature: Select food
+    As a customer
+    I want to see food categories and select foods I want to order 
+
+Scenario:
+    When the customer selects a category
+    Then the menus in the category page opens
+    And every menu contains photo
+    And every menu contains name
+    And every menu contains price
+    And every menu contains other characteristics(e.g. spiciness, manager's recommendations, etc)
+
+Scenario:
+    Given the customer already selected a category
+    When the customer selects one of the menus in the category
+    Then a popup opens to specify the order.
+```
 
 ### Feature 2
 * Title: Specify order
@@ -47,6 +65,50 @@
   2. <U>WHEN</U> the **customer** adds the current product into **my-cart**, <U>THEN</U> it will be registered into **my-cart**.
   3. <U>WHEN</U> the **customer** clicks **my-cart button**, <U>THEN</U> the **my-cart** page opens(Feature 4).
 * Acceptance test: 
+```
+Feature: Specify order
+    As a customer
+    I want to specify an order
+
+Background:
+    Given the customer just selected a food and popup popped out
+    And the food price was 1000
+    And the food name was "Cheese Burger"
+
+Scenario:
+    When the customer sees the specify order popup at first
+    Then there is a picture of "Cheese Burger" at the top
+    And there is name text "Cheese Burger" below the picture
+    And there is unit price text 1000 below the name text
+    And there are select-quantity buttons(+, -) next to the unit price text
+    And there is add-into-my-cart button
+    And there is buy-now button
+
+Scenario:
+    Given the food quantity was 1
+    When the customer clicks + button in select-quantity button group
+    Then the food quantity turns to 2
+    And total price turns to 2000
+
+Scenario:
+    Given the food quantity was 2
+    And the food price was 1000
+    When the customer clicks - button in select-quantity button group
+    Then the food quantity turns to 1
+    And total price turns to 1000
+
+Scenario:
+    When the customer clicks select-options button
+    Then select options popup opens
+
+Scenario:
+    When the customer adds the current product into my-cart
+    Then the current product is registered into my-cart
+
+Scenario:
+    When the customer clicks my-cart button on the popup
+    Then the my-cart page opens
+```
 
 ### Feature 3
 * Title: Select options
@@ -59,6 +121,40 @@
       4. **confirm** and **cancel** button
    2. <U>WHEN</U> the customer clicks confirm button, <U>THEN</U> he/she goes back to the **specify order** page(Feature 2), with the option price added to the total price.
 * Acceptance test: 
+```
+Feature: Select options
+    As a customer
+    I want to add some details or options on food in my order
+
+
+Background:
+    Given the customer just clicked select-option button in specify order page for "Cheese Burger"
+    And "Cheese Burger" has an option: "tomato slices" with price 500
+
+Scenario:
+    When the customer sees the select options popup at first
+    Then there is option price text "1000"
+    And there is option text "tomato slices"
+
+Scenario:
+    Given option quantity of "tomato slices" is 0
+    When the customer press + option quantity button of "tomato slices" button
+    Then the option quantity turns to 1
+    And the total option price turns to 500
+
+Scenario:
+    Given option quantity of "tomato slices" is 1
+    When the customer press - option quantity button of "tomato slices" 
+    Then the option quantity turns to 0
+    And the total option price turns to 0
+
+Scenario:
+    Given option quantity of "tomato slices" is 1
+    When the customer clicks confirm button
+    Then the customer goes back to the specify order page
+    And the option price 500 is added to the total price in the specify order page.
+    And the option description text contains "tomato slices"
+```
 
 ### Feature 4
 * Title: My-cart
@@ -72,7 +168,84 @@
      4. **confirm-payment** button
   2. <U>WHEN</U> the **customer** revises **options** and **quantities**, <U>THEN</U> the **total price** will be updated responsively.
   3. <U>WHEN</U> the **customer** clicks **confirm-payment** button, <U>THEN</U> the payment page(Feature 5) opens.
-* Acceptance test: 
+* Acceptance test:  
+```
+Feature: My-cart
+    As a customer
+    I want to see and finalize the orders I added into my-cart
+
+Background:
+    Given the customer clicked see-my-cart button
+    Given entry 1 is "Cheese Burger" * 1
+    And the price of "Cheese Burger" is 1000
+    And the option of "Cheese Burger" is "tomato slice" * 2
+    And the price of "tomato slice" is 500
+    Given entry 2 is "Chicken Burger" * 2
+    And the price of "Chicken Burger" is 1500
+    And the option of "Chicken Burger" is empty
+
+Scenario:
+    When the customer first opens this page
+    Then the subtotal price of "Cheese Burger" is 2000
+    And the subtotal price of "Chicken Burger" is 3000
+    And the total price is 5000
+
+Scenario:
+    When the customer clicks + button on the right side of the quantity of "Chicken Burger"
+    Then the quantity of "Chicken Burger" changes from 2 to 3
+    And the subtotal price of "Chicken Burger" is 4500
+    And the total price is 6500
+
+Scenario:
+    When the customer clicks - button on the left side of the quantity of "Chicken Burger"
+    Then the quantity of "Chicken Burger" changes from 2 to 1
+    And the subtotal price of "Chicken Burger" is 1500
+    And the total price is 3500
+
+Scenario:
+    When the customer clicks adjust-options button of "Cheese Burger"
+    Then the select-options popup opens
+    And the selected option is "tomato slice"
+    And the quantity of "tomato slice" is 2
+    And the option price is 1000
+
+Scenario:
+    Given the customer clicks adjust-options button of "Cheese Burger"
+    When the customer clicks checkbox of "tomato slice"
+    Then the selected option is empty
+    And the option price is 0
+
+Scenario:
+    Given the customer clicks adjust-options button of "Cheese Burger"
+    When the customer clicks + button on the right side of the quantity of "tomato slice"
+    Then the quantity of "tomato slice" is 3
+    And the option price is 1500
+
+Scenario:
+    Given the customer clicks adjust-options button of "Cheese Burger"
+    When the customer clicks - button on the left side of the quantity of "tomato slice"
+    Then the quantity of "tomato slice" is 1
+    And the option price is 500
+
+Scenario:
+    Given the customer clicks adjust-options button of "Cheese Burger"
+    And the customer clicks - button on the left side of the quantity of "tomato slice"
+    When the customer clicks confirm button
+    Then the select-options popup closes
+    And the subtotal price of "Cheese Burger" is 1500
+    And the total price is 4500
+
+Scenario
+    Given the customer clicks adjust-options button of "Cheese Burger"
+    And the customer clicks - button on the left side of the quantity of "tomato slice"
+    When the customer clicks back button
+    Then the select-options popup closes
+    And the total price is 5000
+
+Scenario
+    When the customer clicks confirm-payment button
+    Then payment page opens
+```
 
 ### Feature 5
 * Title: Payment
@@ -114,3 +287,5 @@
    * applied "<U>WHEN</U>-<U>THEN</U>" format more strictly
    * described transitions between feature pages more explicitly
    * un-bolded some unnecessary words (e.g. "page", "button", etc.)
+* Rev. 1.02. 2018-10-08
+  * added acceptance tests for the features
