@@ -101,10 +101,9 @@
 
 ## User Interface Requirements
 ### Customer Interface
-
-![]()
-### Clerk Interface
 ![](https://2.bp.blogspot.com/-iQ7MzR2oGMw/W7mdZ3oQyAI/AAAAAAAAAmc/KBTCKdhoSGo4JbDHl4zB6BARpj-A9RnKQCLcBGAs/s1600/Frontend%2Bmap.png)
+### Clerk Interface
+![](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/38fe8b5a-75b0-4b20-b318-d815cac853ad/Untitled.png?AWSAccessKeyId=AKIAJLJXUMP5IHUZAPFQ&Expires=1538758409&Signature=7o37JEfIBcuTZ1ft6zS7I7Qyoyw%3D)
 ### Pending-orders Display
 ![](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/e2d421f3-a652-4d9f-9336-8048e848b3f3/page7.png?AWSAccessKeyId=AKIAJLJXUMP5IHUZAPFQ&Expires=1538758494&Signature=MgHjt4dVSkkQHom%2FNt42bq0tdck%3D)
 ## Revision History
