@@ -21,6 +21,7 @@
 ***
 
 ## User Stories
+We will be using the *Gherkin* feature files as acceptance tests, which act as living behavioral specifications.
 ### Feature 1
 * Title: Select food
 * Actors: Customer
