@@ -277,7 +277,7 @@ Scenario
 ### Customer Interface
 ![](https://1.bp.blogspot.com/-_DFmMOgGCak/W7ml75Kf0ZI/AAAAAAAAAm0/eWcG3dvksdo_3MGl5LgDD-dW5zP0iCbEQCLcBGAs/s1600/Frontend%2Bcunstomer%2Bpages.png)
 ### Clerk Interface
-![](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/38fe8b5a-75b0-4b20-b318-d815cac853ad/Untitled.png?AWSAccessKeyId=AKIAJLJXUMP5IHUZAPFQ&Expires=1538758409&Signature=7o37JEfIBcuTZ1ft6zS7I7Qyoyw%3D)
+![](https://www.notion.so/swppblender2018/e6fd51eb4a8d431e9b79d486cf4b73ab#2d52088a7a8b4915bec0fff0c27d9fce)
 ### Pending-orders Display
 ![](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/e2d421f3-a652-4d9f-9336-8048e848b3f3/page7.png?AWSAccessKeyId=AKIAJLJXUMP5IHUZAPFQ&Expires=1538758494&Signature=MgHjt4dVSkkQHom%2FNt42bq0tdck%3D)
 ## Revision History
