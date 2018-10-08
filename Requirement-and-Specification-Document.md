@@ -65,6 +65,7 @@ Scenario:
      5. **buy-now** button
   2. <U>WHEN</U> the **customer** adds the current product into **my-cart**, <U>THEN</U> it will be registered into **my-cart**.
   3. <U>WHEN</U> the **customer** clicks **my-cart button**, <U>THEN</U> the **my-cart** page opens(Feature 4).
+  4. <U>WHEN</U> the **customer** clicks **buy-now**, <U>THEN</U> the **payment** page opens(Feature 5).
 * Acceptance test: 
 ```
 Feature: Specify order
@@ -109,6 +110,10 @@ Scenario:
 Scenario:
     When the customer clicks my-cart button on the popup
     Then the my-cart page opens
+
+Scenario:
+    When the customer clicks buy-now button on the popup
+    Then the payment page opens
 ```
 
 ### Feature 3
@@ -256,8 +261,8 @@ Scenario
      1. Use credit card: an animation of a credit card reader; the customer inserts a credit card; payment confirmed;
      2. Use online payment: confirm payment using an ISP page;
      3. Pay cash to **clerk**: just confirm;
-  2. <U>WHEN</U> the payment is finished, <U>THEN</U> the **customer** gets the **receipt** and his/her **waiting number**.
-  3. <U>WHEN</U> the **customer** finally clicks the **finish** button, <U>THEN</U> the **clerk** will be notified in the **manage orders** page(Feature 6).
+  2. <U>WHEN</U> the payment is finished, <U>THEN</U> the **customer** gets the **receipt** and his/her **waiting number** <U>AND</U> the the order will be notified to the clerk in the **manage orders** page(Feature 6).
+  3. <U>WHEN</U> the **customer** finally clicks the **finish** button, <U>THEN</U> initial page(Feature 1) opens <U>AND</U> my-cart becomes empty if necessary.
 * Acceptance test: 
 ```
 Feature: Payment
@@ -288,7 +293,7 @@ Scenario Outline: make payment
     
 Scenario:
     When the payment is finished
-    Then the customer gets the recipt with order number
+    Then the customer gets the receipt with order number
     And the clerk is notified in the manage orders page
     And the payment-finish button appears
  
@@ -305,11 +310,11 @@ Scenario:
 * Scenario: 
   1. <U>WHEN</U> the **customer** is finished with payment, <U>THEN</U> the **receipt** for the **customer** will be added in the **TODO area** of the **clerk**.
   2. <U>WHEN</U> the **clerk** touches the **receipt**, <U>THEN</U> it will turn into the **Doing** state with a visual change (e.g. color alteration)
-  3. <U>WHEN</U> the food is ready and the **clerk** drags the **receipt** to the **Done field** (with reconfirmation), <U>THEN</U> the **customer** will be notified by the **pending-orders display** and **TTS voice**
+  3. <U>WHEN</U> the food is ready and the **clerk** drags the **receipt** to the **DONE area** (with reconfirmation), <U>THEN</U> the **customer** will be notified by the **pending-orders display** and **TTS voice**
      1. Main case: the **customer** responds
-     2. Sub case: if the **customer** does not respond, the **clerk** will re-click the **receipt** in the **Done field** to notify again.
+     2. Sub case: if the **customer** does not respond, the **clerk** will re-click the **receipt** in the **DONE are** to notify again.
   4. The **customer** receives his/her food.
-  5. <U>WHEN</U> the **clerk** drags the **receipt** from the **Done field** to the **Trash field** (with reconfirmation), <U>THEN</U> the **receipt** will get out of the clerk's sight.
+  5. <U>WHEN</U> the **clerk** drags the **receipt** from the **DONE area** to the **TRASH area** (with reconfirmation), <U>THEN</U> the **receipt** will get out of the clerk's sight.
 * Acceptance test:
 ```
 Feature: Manage orders
@@ -336,50 +341,50 @@ Senario:
 Senario:
     Given the receipt of Doing status is placed in TODO area
     And the food is ready
-    When the clerk drags the receipt to the Done field
+    When the clerk drags the receipt to the DONE area
     Then a reconfirmation popup appears
 
-Senario Outline: confirm moving to Done
-    Given the clerk dragged the receipt from the TODO area to the Done field
+Senario Outline: confirm moving to DONE
+    Given the clerk dragged the receipt from the TODO area to the DONE area
     And the reconfirmation popup appeared
     When the clerk chooses <yes or no>
     Then the receipt <moves to area>
     Example:
         |  yes or no  |  moves to area
-        |  yes              |  moves to Done field
+        |  yes              |  moves to DONE area
         |  no               |  stays in TODO area
 
 Senario:
-    When the clerk moved the receipt to Done field with reconfirmation
+    When the clerk moved the receipt to DONE area with reconfirmation
     Then a notice appears in pending-orders display and blinks a few times
     And TTS voice informs the customer about the completed order
 
 Senario:
-    Given the receipt is in the Done field
+    Given the receipt is in the DONE area
     And the notice appeard in pending-orders display and TTS
-    When the clerk clicks the receipt in Done field
+    When the clerk clicks the receipt in DONE area
     Then the notice in pending-orders display blinks again
     And TTS voice informs the same information
 
 Senario:
-    Given the receipt is in the Done field
-    When the clerk drags the receipt to the Trash field
+    Given the receipt is in the DONE area
+    When the clerk drags the receipt to the TRASH area
     Then a reconfirmation popup appears
 
-Senario Outline: confirm moving to Trash
-    Given the clerk dragged the receipt from the Done field to the Trash field
+Senario Outline: confirm moving to TRASH
+    Given the clerk dragged the receipt from the DONE area to the TRASH area
     And the reconfirmation popup appeared
     When the clerk chooses <yes or no>
     Then the receipt <moves to area>
     Example:
         |  yes or no  |  moves to area
         |  yes              |  disappears
-        |  no               |  stays in Done area
+        |  no               |  stays in DONE area
 ```
 
 ## User Interface Requirements
 ### Customer Interface
-![](https://1.bp.blogspot.com/-_DFmMOgGCak/W7ml75Kf0ZI/AAAAAAAAAm0/eWcG3dvksdo_3MGl5LgDD-dW5zP0iCbEQCLcBGAs/s1600/Frontend%2Bcunstomer%2Bpages.png)
+![](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/38fe8b5a-75b0-4b20-b318-d815cac853ad/Untitled.png?AWSAccessKeyId=AKIAJLJXUMP5IHUZAPFQ&Expires=1539057568&Signature=t2969gS%2FGLqwQBqw5SHlxGRNk3E%3D)
 ### Clerk Interface
 ![](https://3.bp.blogspot.com/-Jxp8yTdf_us/W7o9HTxxTdI/AAAAAAAAAnM/5KXz-bCeam4X6vKf207vZSbqFrgnX-dDACLcBGAs/s1600/page%2B6.png)
 ### Pending-orders Display
@@ -393,4 +398,4 @@ Senario Outline: confirm moving to Trash
    * described transitions between feature pages more explicitly
    * un-bolded some unnecessary words (e.g. "page", "button", etc.)
 * Rev. 1.02. 2018-10-08
-  * added acceptance tests for the features
+  * added acceptance tests for the features using Gherkin
