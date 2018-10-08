@@ -259,6 +259,45 @@ Scenario
   2. <U>WHEN</U> the payment is finished, <U>THEN</U> the **customer** gets the **receipt** and his/her **waiting number**.
   3. <U>WHEN</U> the **customer** finally clicks the **finish** button, <U>THEN</U> the **clerk** will be notified in the **manage orders** page(Feature 6).
 * Acceptance test: 
+```
+Feature: Payment
+    As a customer
+    I want to make payment for what I ordered
+
+Background:
+    Given the customer clicked confirm-payment button
+    And this page opened
+    And my-cart contains products of total price 5000
+    And the customer's account balance is 10000
+
+Scenario:
+    When the customer opens this page
+    Then 3 payment options(credit card, ISP, cash) appears
+
+Scenario Outline: make payment
+    Given the customer chose <pay option> in this page
+    And a payment guide of the chosen option appeared
+    When the customer <makes payment>
+    Then the account balance should be 5000
+    And the payment is finished
+    Examples:
+        |  pay option  |  makes payment
+        |  credit card  |  inserts the customer's credit card into reader
+        |  ISP                  |  uses customer's smartphone to make payment
+        |  cash               |  hands 5000 to a clerk and the clerk confirms payment
+    
+Scenario:
+    When the payment is finished
+    Then the customer gets the recipt with order number
+    And the clerk is notified in the manage orders page
+    And the payment-finish button appears
+ 
+Scenario:
+    When the customer clicks payment-finish button
+    Then the initial page appears
+    And my-cart is cleaned up
+```
+
 
 ### Feature 6
 * Title: Manage orders
@@ -272,6 +311,71 @@ Scenario
   4. The **customer** receives his/her food.
   5. <U>WHEN</U> the **clerk** drags the **receipt** from the **Done field** to the **Trash field** (with reconfirmation), <U>THEN</U> the **receipt** will get out of the clerk's sight.
 * Acceptance test:
+```
+Feature: Manage orders
+    As a clerk
+    I want to manage orders from customers (change status, inform customers, delete)
+
+Scenario: 
+    When a customer finishes payment of an order
+    Then an receipt of the order appears in TODO area
+    And every receipt contains order number
+    And every receipt contains name
+    And every receipt contains detailed options
+
+Senario:
+    Given the receipt is placed in TODO area
+    When a clerk clicks the recepit
+    Then the receipt turns into Doing status with a visual change
+
+Senario:
+    Given the receipt of Doing status is placed in TODO area
+    When the clerk clicks the recepit
+    Then the receipt turns back to TODO status with a visual change
+
+Senario:
+    Given the receipt of Doing status is placed in TODO area
+    And the food is ready
+    When the clerk drags the receipt to the Done field
+    Then a reconfirmation popup appears
+
+Senario Outline: confirm moving to Done
+    Given the clerk dragged the receipt from the TODO area to the Done field
+    And the reconfirmation popup appeared
+    When the clerk chooses <yes or no>
+    Then the receipt <moves to area>
+    Example:
+        |  yes or no  |  moves to area
+        |  yes              |  moves to Done field
+        |  no               |  stays in TODO area
+
+Senario:
+    When the clerk moved the receipt to Done field with reconfirmation
+    Then a notice appears in pending-orders display and blinks a few times
+    And TTS voice informs the customer about the completed order
+
+Senario:
+    Given the receipt is in the Done field
+    And the notice appeard in pending-orders display and TTS
+    When the clerk clicks the receipt in Done field
+    Then the notice in pending-orders display blinks again
+    And TTS voice informs the same information
+
+Senario:
+    Given the receipt is in the Done field
+    When the clerk drags the receipt to the Trash field
+    Then a reconfirmation popup appears
+
+Senario Outline: confirm moving to Trash
+    Given the clerk dragged the receipt from the Done field to the Trash field
+    And the reconfirmation popup appeared
+    When the clerk chooses <yes or no>
+    Then the receipt <moves to area>
+    Example:
+        |  yes or no  |  moves to area
+        |  yes              |  disappears
+        |  no               |  stays in Done area
+```
 
 ## User Interface Requirements
 ### Customer Interface
