@@ -399,3 +399,4 @@ Scenario Outline: confirm moving to TRASH
    * un-bolded some unnecessary words (e.g. "page", "button", etc.)
 * Rev. 1.02. 2018-10-08
   * added acceptance tests for the features using Gherkin
+  * substituted Customer UI interface image
