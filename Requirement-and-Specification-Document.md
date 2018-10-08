@@ -287,9 +287,9 @@ Scenario Outline: make payment
     And the payment is finished
     Examples:
         |  pay option  |  makes payment
-        |  credit card  |  inserts the customer's credit card into reader
-        |  ISP                  |  uses customer's smartphone to make payment
-        |  cash               |  hands 5000 to a clerk and the clerk confirms payment
+        |  credit card |  inserts the customer's credit card into reader
+        |  ISP         |  uses customer's smartphone to make payment
+        |  cash        |  hands 5000 to a clerk and the clerk confirms payment
     
 Scenario:
     When the payment is finished
@@ -328,58 +328,58 @@ Scenario:
     And every receipt contains name
     And every receipt contains detailed options
 
-Senario:
+Scenario:
     Given the receipt is placed in TODO area
-    When a clerk clicks the recepit
+    When a clerk clicks the receipt
     Then the receipt turns into Doing status with a visual change
 
-Senario:
+Scenario:
     Given the receipt of Doing status is placed in TODO area
-    When the clerk clicks the recepit
+    When the clerk clicks the receipt
     Then the receipt turns back to TODO status with a visual change
 
-Senario:
+Scenario:
     Given the receipt of Doing status is placed in TODO area
     And the food is ready
     When the clerk drags the receipt to the DONE area
     Then a reconfirmation popup appears
 
-Senario Outline: confirm moving to DONE
+Scenario Outline: confirm moving to DONE
     Given the clerk dragged the receipt from the TODO area to the DONE area
     And the reconfirmation popup appeared
     When the clerk chooses <yes or no>
     Then the receipt <moves to area>
     Example:
         |  yes or no  |  moves to area
-        |  yes              |  moves to DONE area
-        |  no               |  stays in TODO area
+        |  yes        |  moves to DONE area
+        |  no         |  stays in TODO area
 
-Senario:
+Scenario:
     When the clerk moved the receipt to DONE area with reconfirmation
     Then a notice appears in pending-orders display and blinks a few times
     And TTS voice informs the customer about the completed order
 
-Senario:
+Scenario:
     Given the receipt is in the DONE area
-    And the notice appeard in pending-orders display and TTS
+    And the notice appeared in pending-orders display and TTS
     When the clerk clicks the receipt in DONE area
     Then the notice in pending-orders display blinks again
     And TTS voice informs the same information
 
-Senario:
+Scenario:
     Given the receipt is in the DONE area
     When the clerk drags the receipt to the TRASH area
     Then a reconfirmation popup appears
 
-Senario Outline: confirm moving to TRASH
+Scenario Outline: confirm moving to TRASH
     Given the clerk dragged the receipt from the DONE area to the TRASH area
     And the reconfirmation popup appeared
     When the clerk chooses <yes or no>
     Then the receipt <moves to area>
     Example:
         |  yes or no  |  moves to area
-        |  yes              |  disappears
-        |  no               |  stays in DONE area
+        |  yes        |  disappears
+        |  no         |  stays in DONE area
 ```
 
 ## User Interface Requirements
