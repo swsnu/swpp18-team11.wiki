@@ -286,10 +286,10 @@ Scenario Outline: make payment
     Then the account balance should be 5000
     And the payment is finished
     Examples:
-        |  pay option  |  makes payment
-        |  credit card |  inserts the customer's credit card into reader
-        |  ISP         |  uses customer's smartphone to make payment
-        |  cash        |  hands 5000 to a clerk and the clerk confirms payment
+        |  pay option   |  makes payment
+        |  credit card  |  inserts the customer's credit card into reader
+        |  ISP          |  uses customer's smartphone to make payment
+        |  cash         |  hands 5000 to a clerk and the clerk confirms payment
     
 Scenario:
     When the payment is finished
@@ -384,7 +384,7 @@ Scenario Outline: confirm moving to TRASH
 
 ## User Interface Requirements
 ### Customer Interface
-![](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/38fe8b5a-75b0-4b20-b318-d815cac853ad/Untitled.png?AWSAccessKeyId=AKIAJLJXUMP5IHUZAPFQ&Expires=1539057568&Signature=t2969gS%2FGLqwQBqw5SHlxGRNk3E%3D)
+![](https://1.bp.blogspot.com/-_DFmMOgGCak/W7ml75Kf0ZI/AAAAAAAAAm0/eWcG3dvksdo_3MGl5LgDD-dW5zP0iCbEQCLcBGAs/s1600/Frontend%2Bcunstomer%2Bpages.png)
 ### Clerk Interface
 ![](https://3.bp.blogspot.com/-Jxp8yTdf_us/W7o9HTxxTdI/AAAAAAAAAnM/5KXz-bCeam4X6vKf207vZSbqFrgnX-dDACLcBGAs/s1600/page%2B6.png)
 ### Pending-orders Display
