@@ -39,6 +39,7 @@
 4|Are the subteams identified and has enough thought been given to parallelization of effort and team dependencies?
 4|Is there a discussion of the risks associated with this plan?
 4|Are the testing activities scheduled at the appropriate times?
+
 (table - feature, difficulties, estimated time, sprints, assignee, challenge)
 ***
 ## Testing Plan
