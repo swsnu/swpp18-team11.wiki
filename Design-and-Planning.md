@@ -3,13 +3,8 @@
 일단 예시에 나온 목차 그대로 옮겨왔습니다
 저희 플젝에 맞게 적당히 수정하면서 채워나가면 되겠죠
 ## System Architecture
-### Model
-(picture)
-### View
-(picture)
-### Controller
-(picture)
-***
+
+![](https://svgshare.com/i/8ui.svg)
 ## Design Details
 　|Design
 ----|------
