@@ -11,8 +11,9 @@ Deployment components like database, cache, and servers are included as well.
 
 
 ### Model
-This is django-specific model diagram. Actually, since only models we deal with in development are Django ORM ones, we described it in class-like diagram rather than relational UML.
+This is django-specific model diagram. Actually, since only models we deal with in development are Django ORM ones, we described it in class-like diagram rather than relational UML. Note that the representation (A -o B) means A to B is one to many relationship and (A o-o B) means A to B is many to many relationship.
 ![](https://i.imgur.com/nichxuZ.png)
+
 
 ### View
 
