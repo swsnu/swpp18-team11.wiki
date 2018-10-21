@@ -3,8 +3,23 @@
 일단 예시에 나온 목차 그대로 옮겨왔습니다
 저희 플젝에 맞게 적당히 수정하면서 채워나가면 되겠죠
 ## System Architecture
-
 ![](https://svgshare.com/i/8ui.svg)
+
+The above architecture is the bird-eye view of the entire system. It comprises two main components: backend and frontend, each of which component has three components: model, service, views(components). (Frontend models are not shown above because they are thin wrappers only used for type checking).
+
+Deployment components like database, cache, and servers are included as well.
+
+
+### Model
+This is django-specific model diagram. Actually, since only models we deal with in development are Django ORM ones, we described it in class-like diagram rather than relational UML.
+![](https://i.imgur.com/nichxuZ.png)
+
+### View
+
+### Service
+
+### Deployment
+
 ## Design Details
 　|Design
 ----|------
