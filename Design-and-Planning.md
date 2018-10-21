@@ -23,7 +23,6 @@
 (overall picture)
 ### Frontend Algorithms
 #### Components
-각 컴포넌트에 대해 줄글로
 #### Subcomponents
 
 #### Services
@@ -45,20 +44,23 @@ We are going to make basic code to run the simplest user story at the first spri
 
  Basic features to implement are Select Food, Specify Order, Select Options, My Cart, Payment, Manage Orders.
 It is based on our basic user story that a customer visits a store and uses a device placed on the store.
-Our basic User story's details are in Requirements & Specification Document, and additional user stories and features will be updated in both Requirements & Specification document and this document.
+We are going to make basic implemantation about these in sprint 2, and make unit test codes at sprint 3. Implementations at further sprints will be tested at the applicable sprint.
 
-Page              |Feature         |Difficulties|Time(Days)|Sprints|Assignee|Challenge
-----------------|----------------|------------|----|---|---|--|
-Select Food       |Display categories and menus|1|1|2|유지호
-Specify Order   |Adjust quantity of the menu|1|1|2|이경근
-Select Options |Customize options of the menu|0.5|0.5|2|이경근
-My Cart	     |Check and edit my cart|1.5|1.5|2|유지호
-Payment	     |Payments, send information to manage orders page|1.5|1|2,3|이경근
-Manage Orders|Manage orders, inform customers|2|1.5|2|김알찬
-Sign in	    |Sign in with user account|1|1|4|-|
-Sign up 	    |Make new account|1|1|4|-|
-Select Store     |Choose a store based on location|3|3+|3|-|Geo Query API, Google Map Integration
-My Order           |Check my order’s status|1|1|4|-|
+ There is no risk of missing key features at the final demo because it will be implemented at the first sprint.
+Every sprint will have upgraded version of our product, so we can introduce our product with working demo at the end of the every sprint.
+
+Page          |Feature         |Difficulties|Time(Days)|Sprints|Assignee|Challenge
+--------------|----------------|------------|----|---|---|--|
+Select Food   |Display categories and menus|1|1|2|유지호
+Specify Order |Adjust quantity of the menu|1|1|2|이경근
+Select Options|Customize options of the menu|0.5|0.5|2|이경근
+My Cart	      |Check and edit my cart|1.5|1.5|2|유지호
+Payment	      |Payments, send information to manage orders page|1.5|1|2,3|이경근
+Manage Orders |Manage orders, inform customers|2|1.5|2|김알찬
+Sign in	      |Sign in with user account|1|1|4|-|
+Sign up       |Make new account|1|1|4|-|
+Select Store  |Choose a store based on location|3|3+|3|-|Geo Query API, Google Map Integration
+My Order      |Check my order’s status|1|1|4|-|
 
 ***
 ## Testing Plan
