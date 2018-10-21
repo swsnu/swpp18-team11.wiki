@@ -209,6 +209,7 @@ This is django-specific model diagram. Actually, since only models we deal with 
 6. tts
    * playTTS
       * requests tts voice to backend and play it
+      * external interface: **gTTS**(external library)
 ### Frontend Relations
 (picture)
 ### Backend Design
