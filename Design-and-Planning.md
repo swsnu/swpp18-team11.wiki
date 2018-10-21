@@ -16,12 +16,155 @@
 4|Is there reasonable detail in the design for features in future iterations?
 ### Frontend Design
 (overall picture)
-### Frontend Algorithms
+### Frontend Components
 #### Components
-#### Subcomponents
+1. select-food
+   * getCategories()
+      * fetch product category from my-cart service
+   * getMyCartCount()
+      * fetch the number of products in my-cart from my-cart service
+   * selectCategory()
+      * expand the selected category
+   * emptyCart()
+      * remove all products from my-cart
+2. specify-order
+   * getProductInfo()
+      * fetch product information (e.g. id, base_price, etc.)
+   * openOptionSelectPage()
+      * expand "select option" tab
+   * updateTotalPrice()
+      * update total price interactively when user changes order specification
+   * updateOptionChange()
+      * update selected option interactively when user changes option specification
+   * increment(), decrement()
+      * increment or decrement product quantity
+   * cancel()
+      * cancel specifying order and navigate back to the previous page 
+   * addToCart()
+      * add current order specification to my-cart
+   * buyNow()
+      * navigate to "payment" page and pay for the specified order (and products in my-cart if any) 
+3. select-option
+   * getOptionByID()
+      * return which option is being modified. called inside the increment() and decrement() method
+   * increment(), decrement()
+      * increment or decrement option quantity and emit the event to spcify-order component
+   * cancel()
+      * cancel specifying option and close the "select option" tab
+   * confirm()
+      * confirm option change and close the "select option" tab
+4. my-cart
+   * updateMyCart()
+      * ?
+   * getMyCart()
+      * fetch products enlisted in my-cart. called in ngOnInit()
+   * updateTotalPrice()
+      * update total price of my-cart. called in ngOnInit()
+   * selectIndex()
+      * return the index of the selected product in the my-cart list
+   * hasOptions()
+      * returns whether the selected product has selected options
+   * increment(), decrement()
+      * increment or decrement product quantity
+   * updateOptionsChange()
+      * update option change
+   * removePurchasable()
+      * remove selected product from my-cart
+   * emptyCart()
+      * remove all products from my-cart
+   * back()
+      * navigate to the previous page
+   * sendToOrderPage()
+      * navigate to the "select food" page
+   * updatePurchasablePrice()
+      * update price of selected product 
+5. payment
+   * getMyCart()
+      * fetch products enlisted in my-cart. called in ngOnInit()
+   * cleanUp()
+      * clean up after payment is finished(i.e. empty my-cart, reset payment progress status). called in finishPayment() method
+   * cancel()
+      * ?
+   * cancelPayment()
+      * cancel specifying order and navigate back to the previous page
+   * confirm()
+      * progress to the next payment stage (confirm buylist -> choose payment method -> do pay)
+   * confirmBuyList()
+      * change payment progress status from "confirm buylist" to "choose payment method"
+   * confirmPaymentMethod()
+      * change payment progress status from "choose payment method" to "do pay"
+   * setPaymentMethod()
+      * set chosen payment method
+   * finishPayment()
+      * notify the payment info to "manage-order" component, clean up, and navigate to "select food" page
+6. manage-order
+   * handleNotDoneClick()
+      * change ticket state to doing
+   * handleDoneClick()
+      * ? refresh ticket state
+   * handleMoveToDoing()
+      * change ticket state to doing
+   * handleDelete()
+      * delete ticket
+   * handleMoveToDone()
+      * change ticket state to done
+7. manage-order-display ??
+   * ngOnInit()
+      * subscribe observables from manage-order-state service 
 
 #### Services
-
+1. menu-data
+   * getCategories()
+      * request product category data to backend 
+   * handleError()
+      * ?
+2. my-cart
+   * toMyCartPage()
+      * navigate to "my cart" page
+   * loadStorage()
+      * load my-cart from local storage and return my-cart
+   * saveStorage()
+      * save my-cart in local starage 
+   * getMyCartCount()
+      * return the number of items in my-cart
+   * getTotalPrice()
+      * return the total price of my-cart
+   * isEmpty()
+      * return whether the cart is empty
+   * removePurchasable()
+      * remove product from my-cart
+   * getMyCart()
+      * ?identical to loadStorage()
+   * setMyCart()
+      * ?identical to saveStorage()
+   * addMyCart()
+      * add product to the my-cart
+   * updateMyCart()
+      * ?identical to saveStorage()
+   * emptyMyCart()
+      * remove all products from my-cart
+3. payment 
+   * toPaymentPage()
+      * navigate to "payment" page
+   * notifyPaymentFinished()
+      * notify payment information to manage-order component
+4. manage-order
+   * list()
+   * patchState()
+      * update ticket state to db and return the updated ticket
+   * deleteTicket()
+      * delete ticket from db
+   * loadTicket()
+      * return new Ticket object
+   * loadTicketPurchasable()
+      * return new TicketPurchasable object, which will be contained in Ticket object
+   * loadTicketPurchasableOption()
+      * return new TicketPurchasableOption object, which will be contained in TicketPurchasable object
+5. manage-order-state
+   * forceRefresh()
+   * diff()
+6. tts
+   * playTTS
 ### Frontend Relations
 (picture)
 ### Backend Design
