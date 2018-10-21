@@ -24,7 +24,7 @@ This is django-specific model diagram. Actually, since only models we deal with 
 ## Design Details
 　|Design
 ----|------
-8|Are all parts of the document in agreement with the product requirements?
+8|Are all parts of the document in agreement with the purchasable requirements?
 10|Is the architecture of the system described, with the major components and their interfaces?
 10|Are all the external interfaces to the system specified in detail?
 10|Are the major internal interfaces (e.g., client-server) specified in detail?
@@ -36,71 +36,88 @@ This is django-specific model diagram. Actually, since only models we deal with 
 #### Components
 1. select-food
    * getCategories()
-      * fetch product category from my-cart service
-   * getMyCartCount()
-      * fetch the number of products in my-cart from my-cart service
+      * fetch purchasable category
+      * internal interface: **menu-data.service**
    * selectCategory()
-      * expand the selected category
+      * expand selected category
+   * getMyCartCount()
+      * fetch the number of purchasables
+      * internal interface: **my-cart.service**
    * emptyCart()
-      * remove all products from my-cart
+      * remove all purchasables from my-cart
+      * internal interface: **my-cart.service**
 2. specify-order
-   * getProductInfo()
-      * fetch product information (e.g. id, base_price, etc.)
+   * getpurchasableInfo()
+      * fetch purchasable information (e.g. id, base_price, etc.)
    * openOptionSelectPage()
       * expand "select option" tab
+      * internal interface: **select-option** 
    * updateTotalPrice()
       * update total price interactively when user changes order specification
    * updateOptionChange()
       * update selected option interactively when user changes option specification
-   * increment(), decrement()
-      * increment or decrement product quantity
-   * cancel()
-      * cancel specifying order and navigate back to the previous page 
+      * internal interface: **select-option**
    * addToCart()
       * add current order specification to my-cart
+      * internal interface: **my-cart.service**
+   * cancel()
+      * cancel specifying order and navigate back to the previous page 
    * buyNow()
-      * navigate to "payment" page and pay for the specified order (and products in my-cart if any) 
+      * add current purchasable to my-cart and navigate to "payment" page
+      * internal interface: **my-cart.service**, **payment.service** 
+   * increment(), decrement()
+      * increment or decrement quantity of purchasable
 3. select-option
    * getOptionByID()
       * return which option is being modified. called inside the increment() and decrement() method
    * increment(), decrement()
       * increment or decrement option quantity and emit the event to spcify-order component
-   * cancel()
-      * cancel specifying option and close the "select option" tab
    * confirm()
       * confirm option change and close the "select option" tab
+   * cancel() 
+      * cancel specifying option and close the "select option" tab
 4. my-cart
-   * updateMyCart()
-      * ?
+
    * getMyCart()
-      * fetch products enlisted in my-cart. called in ngOnInit()
+      * fetch purchasables enlisted in my-cart. called in ngOnInit()
+      * internal interface: **my-cart.service**
+   * updateMyCart()
+      * update my cart
+      * internal interface: **my-cart.service**
+   * removePurchasable()
+      * remove selected purchasable from my-cart
+      * internal interface: **my-cart.service**
+   * emptyCart() 
+      * remove all purchasables from my-cart
+      * internal interface: **my-cart.service**
+   * selectIndex()
+      * return the index of the selected purchasable in the my-cart list
    * updateTotalPrice()
       * update total price of my-cart. called in ngOnInit()
-   * selectIndex()
-      * return the index of the selected product in the my-cart list
-   * hasOptions()
-      * returns whether the selected product has selected options
+      * internal interface: **my-cart.service**
    * increment(), decrement()
-      * increment or decrement product quantity
+      * increment or decrement purchasable quantity
+      * internal interface: **my-cart.service**
+   * hasOptions()
+      * returns whether the selected purchasable has selected options
    * updateOptionsChange()
       * update option change
-   * removePurchasable()
-      * remove selected product from my-cart
-   * emptyCart()
-      * remove all products from my-cart
-   * back()
-      * navigate to the previous page
+      * internal interface: **my-cart.service**
+   * updatePurchasablePrice()
+      * update price of selected purchasable 
    * sendToOrderPage()
       * navigate to the "select food" page
-   * updatePurchasablePrice()
-      * update price of selected product 
+   * back()
+      * navigate to the previous page
 5. payment
    * getMyCart()
-      * fetch products enlisted in my-cart. called in ngOnInit()
+      * fetch purchasables enlisted in my-cart. called in ngOnInit()
+      * internal interface: **my-cart.service**
    * cleanUp()
       * clean up after payment is finished(i.e. empty my-cart, reset payment progress status). called in finishPayment() method
-   * cancel()
-      * ?
+      * internal interface: **my-cart.service**
+   * cancelStage()
+      * go back to the previous stage (confirm buylist <- choose payment method <- do pay)
    * cancelPayment()
       * cancel specifying order and navigate back to the previous page
    * confirm()
@@ -112,28 +129,35 @@ This is django-specific model diagram. Actually, since only models we deal with 
    * setPaymentMethod()
       * set chosen payment method
    * finishPayment()
-      * notify the payment info to "manage-order" component, clean up, and navigate to "select food" page
+      * store the payment info(Ticket) into db, clean up, and navigate to "select food" page
+      * internal interface: **payment.service**
 6. manage-order
    * handleNotDoneClick()
       * change ticket state to doing
+      * internal interface: **manage-order.service**, **manage-order-state.service**
    * handleDoneClick()
-      * ? refresh ticket state
+      * refresh ticket state
+      * internal interface: **manage-order.service**, **manage-order-state.service**
    * handleMoveToDoing()
       * change ticket state to doing
+      * internal interface: **manage-order.service**, **manage-order-state.service**
    * handleDelete()
       * delete ticket
+      * internal interface: **manage-order.service**, **manage-order-state.service**
    * handleMoveToDone()
       * change ticket state to done
-7. manage-order-display ??
+      * internal interface: **manage-order.service**, **manage-order-state.service**
+7. manage-order-display
    * ngOnInit()
-      * subscribe observables from manage-order-state service 
+      * subscribe observables to render tickets and play tts notification
+      * internal interface: **manage-order-state.service**, **tts.service**
+   * ngOnDestroy() 
+      * unsubscribe observables
 
 #### Services
 1. menu-data
    * getCategories()
-      * request product category data to backend 
-   * handleError()
-      * ?
+      * request purchasable category data to backend 
 2. my-cart
    * toMyCartPage()
       * navigate to "my cart" page
@@ -148,17 +172,17 @@ This is django-specific model diagram. Actually, since only models we deal with 
    * isEmpty()
       * return whether the cart is empty
    * removePurchasable()
-      * remove product from my-cart
+      * remove purchasable from my-cart
    * getMyCart()
-      * ?identical to loadStorage()
+      * return my-cart (wrapper function of loadStorage())
    * setMyCart()
-      * ?identical to saveStorage()
+      * set my-cart (wrapper function of saveStorage())
    * addMyCart()
-      * add product to the my-cart
+      * add purchasable to the my-cart
    * updateMyCart()
-      * ?identical to saveStorage()
+      * update my-cart (wrapper function of saveStorage())
    * emptyMyCart()
-      * remove all products from my-cart
+      * remove all purchasables from my-cart
 3. payment 
    * toPaymentPage()
       * navigate to "payment" page
@@ -166,6 +190,7 @@ This is django-specific model diagram. Actually, since only models we deal with 
       * notify payment information to manage-order component
 4. manage-order
    * list()
+      * fetch tickets from db, sorted by update time
    * patchState()
       * update ticket state to db and return the updated ticket
    * deleteTicket()
@@ -178,9 +203,12 @@ This is django-specific model diagram. Actually, since only models we deal with 
       * return new TicketPurchasableOption object, which will be contained in TicketPurchasable object
 5. manage-order-state
    * forceRefresh()
+      * propagate updated tickets observable
    * diff()
+      * return difference between old tickets and new tickets (for internal use)
 6. tts
    * playTTS
+      * requests tts voice to backend and play it
 ### Frontend Relations
 (picture)
 ### Backend Design
