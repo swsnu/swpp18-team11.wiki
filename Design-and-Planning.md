@@ -57,7 +57,7 @@ Select Food   |Display categories and menus|1|1|2|유지호
 Specify Order |Adjust quantity of the menu|1|1|2|이경근
 Select Options|Customize options of the menu|1|0.5|2|이경근
 My Cart	      |Check and edit my cart|1|1.5|2|유지호
-Payment	      |Payments, send information to manage orders page|1|1|2,3|이경근
+Payment	      |Payments, send orders to clerk|1|1|2,3|이경근
 Manage Orders |Manage orders, inform customers|2|1.5|2|김알찬
 Sign in	      |Sign in with user account|1|1|4|-|
 Sign up       |Make new account|1|1|4|-|
