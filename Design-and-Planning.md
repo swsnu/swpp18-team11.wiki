@@ -168,7 +168,22 @@
 ### Frontend Relations
 (picture)
 ### Backend Design
-***
+Below are api endpoints for our application:
+
+| Model          | API                    | GET                                                            | POST                    | PUT | DELETE                      | PATCH               |
+|----------------|------------------------|----------------------------------------------------------------|-------------------------|-----|-----------------------------|---------------------|
+| User           | api/v1/sign_in         | x                                                              | Provide an access key   | x   | x                           | x                   |
+|                | api/v1/sign_out        | x                                                              | Discard an access key   | x   | x                           | x                   |
+| Franchise      |  api/v1/franchise      | Find franchise by name                                         | x                       | x   | x                           | x                   |
+| Store          | api/v1/store           | Find nearby stores                                             | x                       | x   | x                           | x                   |
+| Purchsable     | api/v1/purchasable     | Get menus of purchasables                                      | x                       | x   | x                           | x                   |
+|                | api/v1/purchasable/:id | Get specific purchsable                                        | x                       | x   | x                           | x                   |
+| Tx             | api/v1/tx              | Get a transaction info                                         | Build a new transaction | x   | x                           | x                   |
+|                | api/v1/tx/:id/finish   | x                                                              | Finish a transaction    | x   | x                           | x                   |
+| Ticket         | api/v1/ticket          | Get all tickets of my store                                    | x                       | x   | x                           | x                   |
+|                | api/v1/ticket/:id      | Get specific ticket state                                      | x                       | x   | Delete a ticket (when done) | Change ticket state |
+| Sound URL(TTS) | api/v1/order_tts       | Get a sound url for noticing a customer his/her order is ready | x                       | x   | x                           | x                   |
+
 ## Implementation Plan
 　|Planning
 ----|------
