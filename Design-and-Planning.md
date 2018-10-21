@@ -71,8 +71,27 @@ My Order      |Check my order’s status|1|1|4|-|
 6|Is there a discussion of how functional (API) testing will be done automatically?
 4|Is there a discussion of how acceptance/integration testing will be done?
 ### Unit Testing
+
+Our codebase is divided into two ends: frontend, backend. For each unit, it is split into sublayers to be tested. In order to carry out unit-testing time efficiently, **mocks** and **stubs** are required to be installed in place of their dependencies.
+
+In our design, backend server consists of three layers: models, services, and views. Model classes, which are all located in models/ directory, are tested with `sqlite3 memory db`. Services are glues between models and views. We will be utilizing `MagicMock` class and `patch` function from standard `unittest.mock` library. Likewise, Testing on views will be covered with similar manner. We chose `pytest` instead of python unittest module, because of clear syntax and easy fixture declaration.
+
+Angular frontend codes comprise three layers: models, services, and components. Model class is merely thin wrapper of JSON object without significant functionalities. So Two layers remain to be tested. Service layers will be tested with useful tools from mock, spy and DI toolbox: `TestBed.configureTestingModule` , `spyOn`  function, and so on. Component testing will be done in similar way. We chose Jasmin and Karma as JS test framework.
+
+We aim to keep coverage above 80% in any case.
+
 ### Functional Testing
-### Acceptance & Integration TestingDocument
+
+All apis will be covered. Thanks to powerful support for api testing that `pytest-django` provides, api tests are done at ease. we will follow our simple use cases(choosing food, transaction, and ticket managements) for testing with model data mocked.
+
+Both backend and frontend are going to be tested using `pytest`, `pytest-django`, `Karma` and `Jasmin`.
+
+### Acceptance & Integration Testing
+
+As we noted in *Requirement and Specification*, we will be using gherkin feature files as living behavior specifications. We will have the feature files tracked in git repository and will update it whenever requirements change. Also, we will use `cucumber` which compiles them to living acceptance testings automatically.
+
+We use Travis CI for automatic continuous integration test without human intervention.
+
 ***
 　|Clarity
 ----|------
