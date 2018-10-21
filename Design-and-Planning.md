@@ -21,11 +21,18 @@ This is django-specific model diagram. Actually, since only models we deal with 
 Services are glues between models and views. 
 
 ### Deployment
+
 #### API Server
 ![](https://yuml.me/846ae968.png)
 
 API Server is deployed with two components. One is UWSGI server which realizes django code to accept request and emit responses, and the other is nginx server which proxies the request it receives from user to uwsgi and relays the response emitted from uwsgi to the user.
 This two stage components are battle-proven practice because container server(uwsgi) can only deal with requests on its own, while nginx can take other responsibilities such as static file serving, routing, virtual hosting, etc.
+
+#### Caching Strategy
+Both query and api results can be cached to handle large incoming traffic. Both caches in timely manner, where cache slots last for specific time range(e.g. 1 min, 1 hour) and then expire.
+
+#### External Service
+Only external service is Google TTS, which is free to use in the initial phase, but additional cost might be charged if we exceed the limit.
 
 ## Design Details
 　|Design
