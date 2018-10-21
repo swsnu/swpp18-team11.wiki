@@ -17,6 +17,8 @@ This is django-specific model diagram. Actually, since only models we deal with 
 
 ### View
 
+![](https://svgshare.com/i/8sQ.svg)
+
 ### Service
 Services are shown below:
 
