@@ -49,6 +49,8 @@ We are going to make basic implemantation about these in sprint 2, and make unit
  There is no risk of missing key features at the final demo because it will be implemented at the first sprint.
 Every sprint will have upgraded version of our product, so we can introduce our product with working demo at the end of the every sprint.
 
+ Every members of the team will be in charge of each features below. We will make frontend models components, services and backend models required to build the feature, and share implemented properties with each other.
+
 Page          |Feature         |Difficulties|Time(Days)|Sprints|Assignee|Challenge
 --------------|----------------|------------|----|---|---|--|
 Select Food   |Display categories and menus|1|1|2|유지호
