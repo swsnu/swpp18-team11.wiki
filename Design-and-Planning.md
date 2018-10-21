@@ -48,7 +48,7 @@ Only external service is Google TTS, which is free to use in the initial phase, 
 8|Is there sufficient detail in the design to start Iteration 1?
 4|Is there reasonable detail in the design for features in future iterations?
 ### Frontend Design
-![](https://svgshare.com/i/8w5.svg)
+![](https://svgshare.com/i/8vm.svg)
 
 ### Frontend Components
 #### Components
@@ -95,7 +95,6 @@ Only external service is Google TTS, which is free to use in the initial phase, 
    * cancel() 
       * cancel specifying option and close the "select option" tab
 4. my-cart
-
    * getMyCart()
       * fetch purchasables enlisted in my-cart. called in ngOnInit()
       * internal interface: **my-cart.service**
@@ -229,7 +228,7 @@ Only external service is Google TTS, which is free to use in the initial phase, 
       * requests tts voice to backend and play it
       * external interface: **gTTS**(external library)
 ### Frontend Relations
-![](https://svgshare.com/i/8vK.svg)
+![](https://svgshare.com/i/8wG.svg)
 ### Backend Design
 Below are api endpoints for our application:
 
