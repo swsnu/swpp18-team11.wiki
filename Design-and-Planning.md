@@ -37,7 +37,8 @@ This two stage components are battle-proven practice because container server(uw
 8|Is there sufficient detail in the design to start Iteration 1?
 4|Is there reasonable detail in the design for features in future iterations?
 ### Frontend Design
-(overall picture)
+![](https://svgshare.com/i/8w5.svg)
+
 ### Frontend Components
 #### Components
 1. select-food
@@ -217,7 +218,7 @@ This two stage components are battle-proven practice because container server(uw
       * requests tts voice to backend and play it
       * external interface: **gTTS**(external library)
 ### Frontend Relations
-(picture)
+![](https://svgshare.com/i/8vK.svg)
 ### Backend Design
 Below are api endpoints for our application:
 
