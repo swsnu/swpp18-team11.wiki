@@ -192,8 +192,8 @@ This two stage components are battle-proven practice because container server(uw
 3. payment 
    * toPaymentPage()
       * navigate to "payment" page
-   * notifyPaymentFinished()
-      * notify payment information to manage-order component
+   * addTicket()
+      * create and add a new ticket into db
 4. manage-order
    * list()
       * fetch tickets from db, sorted by update time
