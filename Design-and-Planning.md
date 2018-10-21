@@ -40,7 +40,26 @@
 4|Is there a discussion of the risks associated with this plan?
 4|Are the testing activities scheduled at the appropriate times?
 
-(table - feature, difficulties, estimated time, sprints, assignee, challenge)
+ Our implementation plan is to make visible outcome every sprints, following agile process.
+We are going to make basic code to run the simplest user story at the first sprint, and as we progress into further sprints, we are going to write diversive, expanded user stories, and implements additional features to fulfill the user stories.
+
+ Basic features to implement are Select Food, Specify Order, Select Options, My Cart, Payment, Manage Orders.
+It is based on our basic user story that a customer visits a store and uses a device placed on the store.
+Our basic User story's details are in Requirements & Specification Document, and additional user stories and features will be updated in both Requirements & Specification document and this document.
+
+Page              |Feature         |Difficulties|Time(Days)|Sprints|Assignee|Challenge
+----------------|----------------|------------|----|---|---|--|
+Select Food       |Display categories and menus|1|1|2|유지호
+Specify Order   |Adjust quantity of the menu|1|1|2|이경근
+Select Options |Customize options of the menu|0.5|0.5|2|이경근
+My Cart	     |Check and edit my cart|1.5|1.5|2|유지호
+Payment	     |Payments, send information to manage orders page|1.5|1|2,3|이경근
+Manage Orders|Manage orders, inform customers|2|1.5|2|김알찬
+Sign in	    |Sign in with user account|1|1|4|-|
+Sign up 	    |Make new account|1|1|4|-|
+Select Store     |Choose a store based on location|3|3+|3|-|Geo Query API, Google Map Integration
+My Order           |Check my order’s status|1|1|4|-|
+
 ***
 ## Testing Plan
 　|Testing
@@ -51,7 +70,7 @@
 4|Is there a discussion of how acceptance/integration testing will be done?
 ### Unit Testing
 ### Functional Testing
-### Acceptance & Integration Testing
+### Acceptance & Integration TestingDocument
 ***
 　|Clarity
 ----|------
