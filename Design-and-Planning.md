@@ -18,8 +18,14 @@ This is django-specific model diagram. Actually, since only models we deal with 
 ### View
 
 ### Service
+Services are glues between models and views. 
 
 ### Deployment
+#### API Server
+![](https://yuml.me/846ae968.png)
+
+API Server is deployed with two components. One is UWSGI server which realizes django code to accept request and emit responses, and the other is nginx server which proxies the request it receives from user to uwsgi and relays the response emitted from uwsgi to the user.
+This two stage components are battle-proven practice because container server(uwsgi) can only deal with requests on its own, while nginx can take other responsibilities such as static file serving, routing, virtual hosting, etc.
 
 ## Design Details
 　|Design
