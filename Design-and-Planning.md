@@ -229,6 +229,8 @@ Only external service is Google TTS, which is free to use in the initial phase, 
       * external interface: **gTTS**(external library)
 ### Frontend Relations
 ![](https://svgshare.com/i/8wG.svg)
+   * Dotted lines stand for navigation
+   * Solid lines stand for component-service dependencies
 ### Backend Design
 Below are api endpoints for our application:
 
