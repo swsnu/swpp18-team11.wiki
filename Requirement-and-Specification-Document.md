@@ -382,6 +382,18 @@ Scenario Outline: confirm moving to TRASH
         |  no         |  stays in DONE area
 ```
 
+***
+## Iteration Plan
+  We will implement feature 1 to 6 at sprint 2.
+Each team members will take about 2 features and make components, services, django models to implement the features.
+
+For further sprints, we will add additional features to expand user stories like:
+- user using KiWi order with their mobile device (User Login, Store select based on location)
+- manager checking status of their menu, editing and adding menus with interfaces given
+We will implement these features from sprint 3 one by one and make sure each features working at the end ot the sprint.
+
+***
+
 ## User Interface Requirements
 ### Customer Interface
 ![](https://1.bp.blogspot.com/-_DFmMOgGCak/W7ml75Kf0ZI/AAAAAAAAAm0/eWcG3dvksdo_3MGl5LgDD-dW5zP0iCbEQCLcBGAs/s1600/Frontend%2Bcunstomer%2Bpages.png)
@@ -400,3 +412,6 @@ Scenario Outline: confirm moving to TRASH
 * Rev. 1.02. 2018-10-08
   * added acceptance tests for the features using Gherkin
   * substituted Customer UI interface image
+* Rev. 2.00. 2018-10-21
+  * added exceptional cases and handligs
+  * added iteration plan
