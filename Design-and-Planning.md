@@ -16,6 +16,7 @@ This is django-specific model diagram. Actually, since only models we deal with 
 
 
 ### View
+Brief view relationship is as following:
 
 ![](https://svgshare.com/i/8sQ.svg)
 
@@ -263,10 +264,10 @@ We are going to make basic code to run the simplest user story at the first spri
 
  Basic features to implement are Select Food, Specify Order, Select Options, My Cart, Payment, Manage Orders.
 It is based on our basic user story that a customer visits a store and uses a device placed on the store.
-We are going to make basic implemantation about these in sprint 2, and make unit test codes at sprint 3. Implementations at further sprints will be tested at the applicable sprint.
+We are going to make basic implementation about these in sprint 2, and make unit test codes at sprint 3. Implementations at further sprints will be tested at the applicable sprint.
 
  There is no risk of missing key features at the final demo because it will be implemented at the first sprint.
-Every sprint will have upgraded version of our product, so we can introduce our product with working demo at the end of the every sprint.
+Every sprint will have incrementally upgraded version of our product, so we can introduce our product with working demo at the end of the every sprint.
 
  Every members of the team will be in charge of each features below. We will make frontend models components, services and backend models required to build the feature, and share implemented properties with each other.
 
