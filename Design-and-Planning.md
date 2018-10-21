@@ -18,7 +18,11 @@ This is django-specific model diagram. Actually, since only models we deal with 
 ### View
 
 ### Service
-Services are glues between models and views. 
+Services are shown below:
+
+![](http://yuml.me/cb5c309f.png)
+
+Services are glues between models and views. As shown above, services not only connect between models, but they also imply domain logic that TxService requires both Tx model and Purchsable model to determine how much user should pay and which purchasable we need to bookkeep in a transaction. More details will be discussed in _Design Details_ section.
 
 ### Deployment
 
