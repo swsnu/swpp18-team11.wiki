@@ -16,7 +16,7 @@ This is django-specific model diagram. Actually, since only models we deal with 
 
 ### View
 Brief view relationship is as following:
-![](https://imgur.com/a/SL9KpXY)
+![](https://svgshare.com/i/8wJ.svg)
 Features of each view page:
 1. Select Food page(/order)
 - Display categories and menus of selected category.
@@ -62,7 +62,7 @@ Features of each view page:
 
 Following view relationship is about some features to add in further sprints.
 These view can be modified and added during the future sprints.
-![](https://imgur.com/a/16XhPab)
+![](https://svgshare.com/i/8x0.svg)
 
 8. Sign in page(/signin)
 - Let a user sign in with his/her account.
