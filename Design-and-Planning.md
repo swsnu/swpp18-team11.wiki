@@ -105,7 +105,7 @@ Only external service is Google TTS, which is free to use in the initial phase, 
 
 ## Design Details
 ### Frontend Design
-![](https://svgshare.com/i/8vm.svg)
+![](https://svgshare.com/i/8wV.svg)
 
 ### Frontend Components
 #### Components
