@@ -1,7 +1,6 @@
 # Design and Planning Document
 # 20/10/2018 version 1.0
-일단 예시에 나온 목차 그대로 옮겨왔습니다
-저희 플젝에 맞게 적당히 수정하면서 채워나가면 되겠죠
+
 ## System Architecture
 ![](https://svgshare.com/i/8ui.svg)
 
@@ -17,8 +16,72 @@ This is django-specific model diagram. Actually, since only models we deal with 
 
 ### View
 Brief view relationship is as following:
+![](https://imgur.com/a/SL9KpXY)
+Features of each view page:
+1. Select Food page(/order)
+- Display categories and menus of selected category.
+- If a user clicks the menu's picture, navigate to page 2.
 
-![](https://svgshare.com/i/8sQ.svg)
+2. Specify Order page(/order/{:id})
+- Show selected menu's picture, name, quantity and price.
+- The user can adjust quantity by clicking '+', '-' buttons.
+- The user can check total price with given quantity and options.
+- If the user clicks 'Option select' button, expand 'Select option' tab inside this page.
+- If the user clicks 'Add to My Cart' button, add menu into my-cart and navigate back to page 1.
+- If the user clicks 'back' button, navigate back to page 1.
+- If the user clicks 'Buy Now' button, add menu into my-cart and navigate to page 4.
+
+3. Select Option tab
+- The user can adjust quantity of options by clicking '+', '-' buttons.
+- If the user clicks 'cancel' button, discard options selected and close the tab.
+- If the user clicks 'Confirm' button, add options to menu and close the tab.
+
+4. My Cart page(/mycart)
+- Display icons, name, selected options, price, adjust quantity button of each selected menus.
+- If the user clicks 'Option Select' buttons, 'Select option' tab opens.
+- User can check total price of selected menus.
+- If the user clicks 'back' button, navigate back to page 1 or 2.
+- If the user clicks 'empty' button, clear my-cart and navigate to page 1.
+- If the user clicks 'Purchase' button, navigate to page 5.
+
+5. Payment page(/payment)
+- In 'Confirm' tab, display lists of the menus to purchase.
+- In 'Payment method' tab, display methods of payments with checkbox.
+- In 'Payment final' tab, show guides to make payment.
+- If the user clicks 'cancel payment' button, clear my-cart and navigate to page 1.
+- If the user makes the final payment, it sends order information to page 6 and navigate to page 1.
+
+6. Manage Order page(/manage/order)
+- Display orders' id number, menus, options for a clerk
+- The clerk can change its status by clicking orders(Todo ↔ Doing)
+- The clerk can drag and drop orders to 'Done' area to inform customers
+- The clerk can drag and drop orders to 'Deleted' area to delete orders
+
+7. Display Order page (/manage/display)
+- Display orders id in 'Done' area and 'Todo/Doing' area.
+
+Following view relationship is about some features to add in further sprints.
+These view can be modified and added during the future sprints.
+![](https://imgur.com/a/16XhPab)
+
+8. Sign in page(/signin)
+- Let a user sign in with his/her account.
+- If the user clicks 'New account' button, navigate to page 9.
+
+9. Sign up page(/signup)
+- Let a user create a new account.
+- If the user clicks 'Sign up' button, create a new account and navigate to page 8.
+
+10. Store Selection page(/store)
+- Display 'Google Map' of current user's location.
+- Show icons of available stores around on the map.
+- Show lists of available stores below the map.
+- If the user clicks store list, navigate to page 1 of selected store.
+
+11. My Order page(/myorder)
+- Display my orders' store information, order number, priority.
+- User can touch to expand the order's detail.
+
 
 ### Service
 Services are shown below:
@@ -42,14 +105,6 @@ Both query and api results can be cached to handle large incoming traffic. Both 
 Only external service is Google TTS, which is free to use in the initial phase, but additional cost might be charged if we exceed the limit.
 
 ## Design Details
-　|Design
-----|------
-8|Are all parts of the document in agreement with the purchasable requirements?
-10|Is the architecture of the system described, with the major components and their interfaces?
-10|Are all the external interfaces to the system specified in detail?
-10|Are the major internal interfaces (e.g., client-server) specified in detail?
-8|Is there sufficient detail in the design to start Iteration 1?
-4|Is there reasonable detail in the design for features in future iterations?
 ### Frontend Design
 ![](https://svgshare.com/i/8vm.svg)
 
@@ -252,12 +307,6 @@ Below are api endpoints for our application:
 | Sound URL(TTS) | api/v1/order_tts       | Get a sound url for noticing a customer his/her order is ready | x                       | x   | x                           | x                   |
 
 ## Implementation Plan
-　|Planning
-----|------
-8|Is the plan for Iteration 1 sufficiently complete to start the implementation ?
-4|Are the subteams identified and has enough thought been given to parallelization of effort and team dependencies?
-4|Is there a discussion of the risks associated with this plan?
-4|Are the testing activities scheduled at the appropriate times?
 
  Our implementation plan is to make visible outcome every sprints, following agile process.
 We are going to make basic code to run the simplest user story at the first sprint, and as we progress into further sprints, we are going to write diversive, expanded user stories, and implements additional features to fulfill the user stories.
@@ -273,25 +322,19 @@ Every sprint will have incrementally upgraded version of our product, so we can 
 
 Page          |Feature         |Difficulties|Time(Days)|Sprints|Assignee|Challenge
 --------------|----------------|------------|----|---|---|--|
-Select Food   |Display categories and menus|1|1|2|유지호
-Specify Order |Adjust quantity of the menu|1|1|2|이경근
+Select Food   |Display categories and menus |1|1|2|유지호
+Specify Order |Adjust quantity of the menu  |1|1|2|이경근
 Select Options|Customize options of the menu|1|0.5|2|이경근
-My Cart	      |Check and edit my cart|1|1.5|2|유지호
+My Cart	      |Check and edit my cart       |1|1.5|2|유지호
 Payment	      |Payments, send orders to clerk|1|1|2,3|이경근
 Manage Orders |Manage orders, inform customers|2|1.5|2|김알찬
-Sign in	      |Sign in with user account|1|1|4|-|
-Sign up       |Make new account|1|1|4|-|
+Sign in	      |Sign in with user account    |1|1|4|-|
+Sign up       |Make new account             |1|1|4|-|
 Select Store  |Choose a store based on location|3|3+|3|-|Geo Query API, Google Map Integration
-My Order      |Check my order’s status|1|1|4|-|
+My Order      |Check my order’s status      |1|1|4|-|
 
 ***
 ## Testing Plan
-　|Testing
-----|------
-5|Does the design take into account testability of the various units, components, and subsystems ?
-4|Is there a discussion of how unit testing will be done?
-6|Is there a discussion of how functional (API) testing will be done automatically?
-4|Is there a discussion of how acceptance/integration testing will be done?
 ### Unit Testing
 
 Our codebase is divided into two ends: frontend, backend. For each unit, it is split into sublayers to be tested. In order to carry out unit-testing time efficiently, **mocks** and **stubs** are required to be installed in place of their dependencies.
