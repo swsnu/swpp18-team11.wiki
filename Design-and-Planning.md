@@ -60,10 +60,9 @@ Features of each view page:
 7. Display Order page (/manage/display)
 - Display orders id in 'Done' area and 'Todo/Doing' area.
 
-Following view relationship is about some features to add in further sprints.
-These view can be modified and added during the future sprints.
-![](https://svgshare.com/i/8x0.svg)
-
+Following view relationship is about some features to be added in further sprints.
+These pages can be modified during the future sprints.
+![](https://svgshare.com/i/8x1.svg)
 8. Sign in page(/signin)
 - Let a user sign in with his/her account.
 - If the user clicks 'New account' button, navigate to page 9.
@@ -358,11 +357,4 @@ As we noted in *Requirement and Specification*, we will be using gherkin feature
 We use Travis CI for automatic continuous integration test without human intervention.
 
 ***
-　|Clarity
-----|------
-4|Is the solution at a fairly consistent and appropriate level of detail?
-4|Is the solution clear enough to be turned over to an independent group for implementation and still be understood?
-5|Is the document making good use of semi-formal notation (UML, diagrams, etc)
-4|Is the document identifying common architectural or design patterns, where appropriate?
-4|Is the document carefully written, without typos and grammatical errors?
 ## Revision History
