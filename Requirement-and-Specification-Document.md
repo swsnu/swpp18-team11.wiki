@@ -446,7 +446,7 @@ We will implement these features from sprint 3 one by one and make sure each fea
 ### Clerk Interface
 ![](https://3.bp.blogspot.com/-Jxp8yTdf_us/W7o9HTxxTdI/AAAAAAAAAnM/5KXz-bCeam4X6vKf207vZSbqFrgnX-dDACLcBGAs/s1600/page%2B6.png)
 ### Pending-orders Display
-![](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/e2d421f3-a652-4d9f-9336-8048e848b3f3/page7.png?AWSAccessKeyId=AKIAJLJXUMP5IHUZAPFQ&Expires=1538758494&Signature=MgHjt4dVSkkQHom%2FNt42bq0tdck%3D)
+![](https://1.bp.blogspot.com/-ZZuALvUdIzM/W82CTrS5nJI/AAAAAAAAAow/W8fuMv7LuaAK6o9hs9PP_Bl0T-7y_WvHgCLcBGAs/s1600/page%2B7.png)
 ## Revision History
 * Rev. 1.00. 2018-10-05
    * initial version
