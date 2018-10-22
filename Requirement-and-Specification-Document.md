@@ -33,6 +33,7 @@ We will be using the *Gherkin* feature files as acceptance tests, which act as l
       3. **price**
       4. **other characteristics**(e.g. spiciness, manager's recommendations, etc)  
   3. <U>WHEN</U> the customer  selects one of the **menus**, <U>THEN</U> a popup opens to specify the order.
+* Exceptional Case: <U>WHEN</U> http request fails to bring **categories** or **menus**, <U>THEN</U> open an alert window.
 * Acceptance test:  
 ```
 Feature: Select food
@@ -64,8 +65,12 @@ Scenario:
      4. **add-into-my-cart** button
      5. **buy-now** button
   2. <U>WHEN</U> the **customer** adds the current product into **my-cart**, <U>THEN</U> it will be registered into **my-cart**.
-  3. <U>WHEN</U> the **customer** clicks **my-cart button**, <U>THEN</U> the **my-cart** page opens(Feature 4).
-  4. <U>WHEN</U> the **customer** clicks **buy-now**, <U>THEN</U> the **payment** page opens(Feature 5).
+  3. <U>WHEN</U> the **customer** clicks **add-into-my-cart**, <U>THEN</U> the **select order** page opens(Feature 1).
+  4. <U>WHEN</U> the **customer** clicks **buy-now**, <U>THEN</U> the **my-cart** page opens(Feature 4).
+* Exceptional Case:
+  1. <U>WHEN</U> http request faild to bring **menu** information, <U>THEN</U> an alert window and **select order"" page opens.
+  2. <U>WHEN</U> the customer clicks **+**/**-** button when the quantity is already at its maximum/minimum capacity, <U>THEN</U> nothing should happen.
+
 * Acceptance test: 
 ```
 Feature: Specify order
@@ -93,11 +98,21 @@ Scenario:
     And total price turns to 2000
 
 Scenario:
+    Given the food quantity was 100
+    When the customer clicks + button in select-quantity button group
+    Then the food quantity remains 100
+
+Scenario:
     Given the food quantity was 2
     And the food price was 1000
     When the customer clicks - button in select-quantity button group
     Then the food quantity turns to 1
     And total price turns to 1000
+
+Scenario:
+    Given the food quantity was 1
+    When the customer clicks - button in select-quantity button group
+    Then the food quantity remains 1
 
 Scenario:
     When the customer clicks select-options button
@@ -126,6 +141,9 @@ Scenario:
       3. **option price**: total price of the selected options
       4. **confirm** and **cancel** button
    2. <U>WHEN</U> the customer clicks confirm button, <U>THEN</U> he/she goes back to the **specify order** page(Feature 2), with the option price added to the total price.
+* Exceptional Case: 
+   1. <U>WHEN</U> the customer clicks **+** button when the option's quantity is at its maximum capacity, <U>THEN</U> nothing should happen. 
+   2. <U>WHEN</U> the customer clicks **-** button when the option's quantity is 0, <U>THEN</U> nothing should happen. 
 * Acceptance test: 
 ```
 Feature: Select options
@@ -148,11 +166,20 @@ Scenario:
     Then the option quantity turns to 1
     And the total option price turns to 500
 
+    Given option quantity of "tomato slices" is 5
+    And the maximum capacity of "tomato slices" is 5
+    When the customer press + option quantity button of "tomato slices" 
+    Then the option quantity remains 5
+
 Scenario:
     Given option quantity of "tomato slices" is 1
     When the customer press - option quantity button of "tomato slices" 
     Then the option quantity turns to 0
     And the total option price turns to 0
+
+    Given option quantity of "tomato slices" is 1
+    When the customer press - option quantity button of "tomato slices" 
+    Then the option quantity remains 0
 
 Scenario:
     Given option quantity of "tomato slices" is 1
@@ -174,7 +201,10 @@ Scenario:
      4. **confirm-payment** button
   2. <U>WHEN</U> the **customer** revises **options** and **quantities**, <U>THEN</U> the **total price** will be updated responsively.
   3. <U>WHEN</U> the **customer** clicks **confirm-payment** button, <U>THEN</U> the payment page(Feature 5) opens.
-* Acceptance test:  
+* Exceptional Case: 
+  1. <U>WHEN</U> the customer clicks **+**/**-** button when the quantity is already at its maximum/minimum number, <U>THEN</U> nothing should happen.
+  2. <U>WHEN</U> this page opens when **my-cart** is empty, <U>THEN</U> go back to Feature 1.
+* Acceptance test: 
 ```
 Feature: My-cart
     As a customer
@@ -201,6 +231,11 @@ Scenario:
     Then the quantity of "Chicken Burger" changes from 2 to 3
     And the subtotal price of "Chicken Burger" is 4500
     And the total price is 6500
+
+Scenario:
+    Given the "Chicken Burger" quantity was 100
+    When the customer clicks + button on the right side of the quantity of "Chicken Burger"
+    Then the "Chicken Burger" quantity remains 100
 
 Scenario:
     When the customer clicks - button on the left side of the quantity of "Chicken Burger"
@@ -234,6 +269,11 @@ Scenario:
     And the option price is 500
 
 Scenario:
+    Given the "Cheese Burger" quantity was 1
+    When the customer clicks - button on the right side of the quantity of "Chicken Burger"
+    Then the "Chicken Burger" quantity remains 1
+
+Scenario:
     Given the customer clicks adjust-options button of "Cheese Burger"
     And the customer clicks - button on the left side of the quantity of "tomato slice"
     When the customer clicks confirm button
@@ -263,6 +303,7 @@ Scenario
      3. Pay cash to **clerk**: just confirm;
   2. <U>WHEN</U> the payment is finished, <U>THEN</U> the **customer** gets the **receipt** and his/her **waiting number** <U>AND</U> the the order will be notified to the clerk in the **manage orders** page(Feature 6).
   3. <U>WHEN</U> the **customer** finally clicks the **finish** button, <U>THEN</U> initial page(Feature 1) opens <U>AND</U> my-cart becomes empty if necessary.
+* Exceptional case: <U>WHEN</U> some exception happens during the payment procedure, <U>THEN</U> cancel payments and open **my cart** page.
 * Acceptance test: 
 ```
 Feature: Payment
@@ -297,6 +338,11 @@ Scenario:
     And the clerk is notified in the manage orders page
     And the payment-finish button appears
  
+
+Scenario:
+    When any exception happens in the payment page
+    Then my-cart page opens with message
+
 Scenario:
     When the customer clicks payment-finish button
     Then the initial page appears
