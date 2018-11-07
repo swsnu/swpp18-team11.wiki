@@ -4,20 +4,26 @@ coverage ...) Discuss on how to mitigate symptoms.
 <ul>과 <li> 사이에 element를 넣지 않는다
 *ngFor는 li element에 넣기
 
-if^()^{
-소괄호, 중괄호에 space
 
-if () {
-} else {
+```javascript
+if^()^{  
+```
+소괄호, 중괄호에 space
+```javascript
+if () {  
+} else {  
 }
+
+```
+
 이렇게 쓸 것
 
 Typescript: 뒤에 세미콜론 붙이는 쪽으로 consistancy
-
+```javascript
 const id: string = this.location.path().substring(7); 대신
 private route: ActivatedRoute
    this.id = parseInt(route.snapshot.params[‘id’], 10);
-
+```
 
 2. Mid-presentation demo plans
 
