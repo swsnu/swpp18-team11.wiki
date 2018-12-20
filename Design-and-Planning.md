@@ -325,7 +325,6 @@ Only external service is Google TTS, which is free to use in the initial phase, 
       * requests to get lists of stores of given latitude, longitude, radius
 
 ### Frontend Relations
-![](https://2.bp.blogspot.com/-IykO-p9kWRE/XBs5LMBDaeI/AAAAAAAAAtQ/KrcHE2QT0Q0ExMIPBLt3hhsRCH4f2yLmACLcBGAs/s1600/relations.png)
 ![](https://3.bp.blogspot.com/-fkfWhLE4vew/XBs6aJKcQMI/AAAAAAAAAtw/ydusnEiMRVwxyeWvvD8DneLV2u7UwDMjQCLcBGAs/s1600/relations1.png)
 ![](https://1.bp.blogspot.com/-YXeXzbiXtZA/XBs6aMKb1eI/AAAAAAAAAts/CBiaQmEkSAA1VjeaAUy-5V9SPdNo3D1NACLcBGAs/s1600/relations%2B2.png)
 (halven picture)
