@@ -114,17 +114,12 @@ Only external service is Google TTS, which is free to use in the initial phase, 
    * getCategories()
       * fetch purchasable category
       * internal interface: **menu-data.service**
-   * selectCategory()
+   * categorySelected()
       * expand selected category
-   * getMyCartCount()
-      * fetch the number of purchasables
-      * internal interface: **my-cart.service**
-   * emptyCart()
-      * remove all purchasables from my-cart
-      * internal interface: **my-cart.service**
 2. specify-order
    * getpurchasableInfo()
       * fetch purchasable information (e.g. id, base_price, etc.)
+      * internal interface: **menu-data.service**
    * openOptionSelectPage()
       * expand "select option" tab
       * internal interface: **select-option** 
@@ -141,45 +136,30 @@ Only external service is Google TTS, which is free to use in the initial phase, 
    * buyNow()
       * add current purchasable to my-cart and navigate to "payment" page
       * internal interface: **my-cart.service**, **payment.service** 
-   * increment(), decrement()
-      * increment or decrement quantity of purchasable
 3. select-option
-   * getOptionByID()
-      * return which option is being modified. called inside the increment() and decrement() method
-   * increment(), decrement()
-      * increment or decrement option quantity and emit the event to spcify-order component
-   * confirm()
-      * confirm option change and close the "select option" tab
-   * cancel() 
-      * cancel specifying option and close the "select option" tab
+   * displays options' quantity adjustment buttons
 4. my-cart
    * getMyCart()
       * fetch purchasables enlisted in my-cart. called in ngOnInit()
       * internal interface: **my-cart.service**
-   * updateMyCart()
-      * update my cart
+   * getMyCartCount()
+      * fetch numbers of items in my-cart.
+      * if the cart is empty, navigate user to select-food page.
       * internal interface: **my-cart.service**
-   * removePurchasable()
-      * remove selected purchasable from my-cart
-      * internal interface: **my-cart.service**
-   * emptyCart() 
-      * remove all purchasables from my-cart
-      * internal interface: **my-cart.service**
-   * selectIndex()
-      * return the index of the selected purchasable in the my-cart list
+   * openOptionDialog()
+      * open Option Dialog to adjust options' quantity
    * updateTotalPrice()
       * update total price of my-cart. called in ngOnInit()
       * internal interface: **my-cart.service**
    * increment(), decrement()
       * increment or decrement purchasable quantity
       * internal interface: **my-cart.service**
-   * hasOptions()
-      * returns whether the selected purchasable has selected options
-   * updateOptionsChange()
-      * update option change
+   * removeMyCartItem()
+      * remove selected purchasable from my-cart
       * internal interface: **my-cart.service**
-   * updatePurchasablePrice()
-      * update price of selected purchasable 
+   * emptyCart() 
+      * remove all my-cart items from my-cart
+      * internal interface: **my-cart.service**
    * sendToOrderPage()
       * navigate to the "select food" page
    * back()
@@ -228,36 +208,70 @@ Only external service is Google TTS, which is free to use in the initial phase, 
       * internal interface: **manage-order-state.service**, **tts.service**
    * ngOnDestroy() 
       * unsubscribe observables
+8. sign-in
+   * ngOnInit()
+      * initializes initial 'username, password' value to take clean input
+   * onClickSignIn()
+      * try sign-in with given username and password
+      * internal interface: **user.service**
+   * onClickSignOut()
+      * sign-out
+      * internal interface: **user.service**
+9. sign-up
+   * ngOnInit()
+      * initializes initial 'username, password, confirmPassword' value to take clean input
+   * onClickSignUp()
+      * try sign-in with given username, password, and confirmPassword
+      * internal interface: **user.service**
+10. select-store
+   * ngOnInit()
+      * initialize two child components - select-store-map, select-store-franchise
+   * handleSelect()
+      * set current franchise id from select-store-franchise and hand it to select-store-map
+11. select-store-franchise
+   * ngOnInit()
+      * subscribe lists of franchise available with given keyword input
+      * internal interface: **store.service**
+   * toFranchiseOption()
+      * convert fetch franchise data into franchise with given keyword
+   * handleSelect()
+      * pass selected franchise id to select-store component
+12. select-store-map
+   * ngOnInit()
+      * fetch latitude and longitude and update markers around given lat, lng
+      * internal interface: **geolocation.service**
+   * ngOnChanges()
+      * update markers
+   * handleCenterchange()
+      * update latitude and longitude, and so update markers
+   * handleBoundsChange()
+      * update radius and so update markers
+   * updateMarkers()
+      * searches stores around give latitude and longitude, within given radius
+      * set markers of the found stores
+      * internal interface: **store.service**
 
 #### Services
 1. menu-data
    * getCategories()
       * request purchasable category data to backend 
+   * getProductInfo()
+      * request purchasable detail data to backend 
 2. my-cart
    * toMyCartPage()
       * navigate to "my cart" page
-   * loadStorage()
-      * load my-cart from local storage and return my-cart
-   * saveStorage()
-      * save my-cart in local starage 
-   * getMyCartCount()
-      * return the number of items in my-cart
+   * getMyCart()
+      * request lists of my cart items of currently logged in user
    * getTotalPrice()
       * return the total price of my-cart
-   * isEmpty()
-      * return whether the cart is empty
-   * removePurchasable()
-      * remove purchasable from my-cart
-   * getMyCart()
-      * return my-cart (wrapper function of loadStorage())
-   * setMyCart()
-      * set my-cart (wrapper function of saveStorage())
-   * addMyCart()
-      * add purchasable to the my-cart
-   * updateMyCart()
-      * update my-cart (wrapper function of saveStorage())
+   * patchMyCartQty()
+      * request patch of my cart item quantity with given quantity number
+   * patchMyCartOptions()
+      * request patch of my cart item options with given option lists
+   * removeMyCartItem()
+      * remove an item from my-cart
    * emptyMyCart()
-      * remove all purchasables from my-cart
+      * remove all items from my-cart
 3. payment 
    * toPaymentPage()
       * navigate to "payment" page
@@ -282,9 +296,34 @@ Only external service is Google TTS, which is free to use in the initial phase, 
    * diff()
       * return difference between old tickets and new tickets (for internal use)
 6. tts
-   * playTTS
+   * playTTS()
       * requests tts voice to backend and play it
       * external interface: **gTTS**(external library)
+7. user
+   * signUp()
+      * requests to post new user to backend with given username and password
+   * signIn()
+      * requests to try sign-in with given username and password
+   * signOut()
+      * requests to sign-out
+   * setCurrentUser()
+      * store currently signed in user in localstorage
+   * getCurrentUser()
+      * get currently signed in user
+   * setCurrentStore()
+      * requests to post store information which user is currently in
+   * getCurrentStore()
+      * requests to get store information which user is currently in
+   * isLoggedIn()
+      * return whether the user is logged in or not
+   * getMyTx()
+      * requests transaction information of the user to backend
+8. store
+   * searchFranchise
+      * requests to get franchise of given keyword
+   * searchStoresNearBy
+      * requests to get lists of stores of given latitude, longitude, radius
+
 ### Frontend Relations
 ![](https://svgshare.com/i/8wG.svg)
    * Dotted lines stand for navigation
