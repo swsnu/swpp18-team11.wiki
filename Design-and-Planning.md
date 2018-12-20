@@ -16,13 +16,35 @@ This is django-specific model diagram. Actually, since only models we deal with 
 
 ### View
 Brief view relationship is as following:
+![](https://svgshare.com/i/8x1.svg)
+This is view of customer side service(sign-in to store selection).  
+
+1. Sign in page(/signin)
+- Let a user sign in with his/her account.
+- If the user clicks 'New account' button, navigate to page 9.
+
+2. Sign up page(/signup)
+- Let a user create a new account.
+- If the user clicks 'Sign up' button, create a new account and navigate to page 8.
+
+3. Store Selection page(/store)
+- Display 'Google Map' of current user's location.
+- Show icons of available stores around on the map.
+- Show lists of available stores below the map.
+- If the user clicks store list, navigate to page 1 of selected store.
+
+4. My Order page(/myorder)
+- Display my orders' store information, order number, priority.
+- User can touch to expand the order's detail.
+
 ![](https://svgshare.com/i/8wJ.svg)
-Features of each view page:
-1. Select Food page(/order)
+These views are main features of KiWi Order, from customizing orders to managing, displaying them.  
+
+5. Select Food page(/order)
 - Display categories and menus of selected category.
 - If a user clicks the menu's picture, navigate to page 2.
 
-2. Specify Order page(/order/{:id})
+6. Specify Order page(/order/{:id})
 - Show selected menu's picture, name, quantity and price.
 - The user can adjust quantity by clicking '+', '-' buttons.
 - The user can check total price with given quantity and options.
@@ -31,12 +53,12 @@ Features of each view page:
 - If the user clicks 'back' button, navigate back to page 1.
 - If the user clicks 'Buy Now' button, add menu into my-cart and navigate to page 4.
 
-3. Select Option tab
+7. Select Option tab
 - The user can adjust quantity of options by clicking '+', '-' buttons.
 - If the user clicks 'cancel' button, discard options selected and close the tab.
 - If the user clicks 'Confirm' button, add options to menu and close the tab.
 
-4. My Cart page(/mycart)
+8. My Cart page(/mycart)
 - Display icons, name, selected options, price, adjust quantity button of each selected menus.
 - If the user clicks 'Option Select' buttons, 'Select option' tab opens.
 - User can check total price of selected menus.
@@ -44,50 +66,28 @@ Features of each view page:
 - If the user clicks 'empty' button, clear my-cart and navigate to page 1.
 - If the user clicks 'Purchase' button, navigate to page 5.
 
-5. Payment page(/payment)
+9. Payment page(/payment)
 - In 'Confirm' tab, display lists of the menus to purchase.
 - In 'Payment method' tab, display methods of payments with checkbox.
 - In 'Payment final' tab, show guides to make payment.
 - If the user clicks 'cancel payment' button, clear my-cart and navigate to page 1.
 - If the user makes the final payment, it sends order information to page 6 and navigate to page 1.
 
-6. Manage Order page(/manage/order)
+10. Manage Order page(/manage/order)
 - Display orders' id number, menus, options for a clerk
 - The clerk can change its status by clicking orders(Todo ↔ Doing)
 - The clerk can drag and drop orders to 'Done' area to inform customers
 - The clerk can drag and drop orders to 'Deleted' area to delete orders
 
-7. Display Order page (/manage/display)
+11. Display Order page (/manage/display)
 - Display orders id in 'Done' area and 'Todo/Doing' area.
-
-Following view relationship is about some features to be added in further sprints.
-These pages can be modified during the future sprints.
-![](https://svgshare.com/i/8x1.svg)
-8. Sign in page(/signin)
-- Let a user sign in with his/her account.
-- If the user clicks 'New account' button, navigate to page 9.
-
-9. Sign up page(/signup)
-- Let a user create a new account.
-- If the user clicks 'Sign up' button, create a new account and navigate to page 8.
-
-10. Store Selection page(/store)
-- Display 'Google Map' of current user's location.
-- Show icons of available stores around on the map.
-- Show lists of available stores below the map.
-- If the user clicks store list, navigate to page 1 of selected store.
-
-11. My Order page(/myorder)
-- Display my orders' store information, order number, priority.
-- User can touch to expand the order's detail.
-
 
 ### Service
 Services are shown below:
 
 ![](http://yuml.me/cb5c309f.png)
 
-Services are glues between models and views. As shown above, services not only connect between models, but they also imply domain logic that TxService requires both Tx model and Purchsable model to determine how much user should pay and which purchasable we need to bookkeep in a transaction. More details will be discussed in _Design Details_ section.
+Services are glues between models and views. As shown above, services not only connect between models, but they also imply domain logic that TxService requires both Tx model and Purchsable model to determine how much user should pay and which purchasable we need to bookkeep in a transaction. Similar roles applied to MyCartService and MyCart model. More details will be discussed in _Design Details_ section.
 
 ### Deployment
 
