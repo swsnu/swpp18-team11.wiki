@@ -289,6 +289,7 @@ Only external service is Google TTS, which is free to use in the initial phase, 
 ![](https://svgshare.com/i/8wG.svg)
    * Dotted lines stand for navigation
    * Solid lines stand for component-service dependencies
+
 ### Backend Design
 Below are api endpoints for our application:
 
@@ -296,7 +297,7 @@ Below are api endpoints for our application:
 |----------------|------------------------|----------------------------------------------------------------|-------------------------|-----|-----------------------------|---------------------|
 | User           | api/v1/sign_in         | x                                                              | Provide an access key   | x   | x                           | x                   |
 |                | api/v1/sign_out        | x                                                              | Discard an access key   | x   | x                           | x                   |
-| Franchise      |  api/v1/franchise      | Find franchise by name                                         | x                       | x   | x                           | x                   |
+| Franchise      | api/v1/franchise       | Find franchise by name                                         | x                       | x   | x                           | x                   |
 | Store          | api/v1/store           | Find nearby stores                                             | x                       | x   | x                           | x                   |
 | Purchsable     | api/v1/purchasable     | Get menus of purchasables                                      | x                       | x   | x                           | x                   |
 |                | api/v1/purchasable/:id | Get specific purchsable                                        | x                       | x   | x                           | x                   |
@@ -361,3 +362,6 @@ We use Travis CI for automatic continuous integration test without human interve
 ## Revision History
 * Rev. 1.00. 2018-10-22
    * initial version
+* Rev. 2.00. 2018-12-20
+   * System Architecture: updated Service
+   * Design Details: updated frontend and backend design details
