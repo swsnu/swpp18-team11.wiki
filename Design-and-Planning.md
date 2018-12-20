@@ -340,7 +340,7 @@ Below are api endpoints for our application:
 |                | api/v1/sign_out        | x                                                              | Discard an access key   | x   | x                           | x                   |
 | Franchise      | api/v1/franchise       | Find franchise by name                                         | x                       | x   | x                           | x                   |
 | Store          | api/v1/store           | Find nearby stores                                             | x                       | x   | x                           | x                   |
-| Purchsable     | api/v1/purchasable     | Get menus of purchasables                                      | x                       | x   | x                           | x                   |
+| Purchasable    | api/v1/purchasable     | Get menus of purchasables                                      | x                       | x   | x                           | x                   |
 |                | api/v1/purchasable/:id | Get specific purchsable                                        | x                       | x   | x                           | x                   |
 | Tx             | api/v1/tx              | Get a transaction info                                         | Build a new transaction | x   | x                           | x                   |
 |                | api/v1/tx/:id/finish   | x                                                              | Finish a transaction    | x   | x                           | x                   |
