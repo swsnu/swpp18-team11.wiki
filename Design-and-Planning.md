@@ -85,7 +85,7 @@ These views are main features of KiWi Order, from customizing orders to managing
 ### Service
 Services are shown below:
 
-![](http://yuml.me/cb5c309f.png)
+![](https://3.bp.blogspot.com/-U1CRKKaqeiY/XBs5L3A7svI/AAAAAAAAAtY/5ajM7pa1B88_OCX6DtsoU0sBHKYH1F_OACLcBGAs/s1600/service.png)
 
 Services are glues between models and views. As shown above, services not only connect between models, but they also imply domain logic that TxService requires both Tx model and Purchsable model to determine how much user should pay and which purchasable we need to bookkeep in a transaction. Similar roles applied to MyCartService and MyCart model. More details will be discussed in _Design Details_ section.
 
@@ -105,8 +105,8 @@ Only external service is Google TTS, which is free to use in the initial phase, 
 
 ## Design Details
 ### Frontend Design
-![](https://svgshare.com/i/8vm.svg)
-![](https://svgshare.com/i/8wV.svg)
+![](https://3.bp.blogspot.com/-DZ4Nz-hY6-o/XBs5LB-OZnI/AAAAAAAAAtM/gX8_9AOHMgYsT704WRl9_eVK1iwHjBZKwCLcBGAs/s1600/components.png)
+![](https://1.bp.blogspot.com/-YSwpoascSy0/XBs5LCwbp7I/AAAAAAAAAtU/dIT4PUnTcBoXBKabaB0TwaAdFLJhH7pcQCLcBGAs/s1600/datatypes.png)
 
 ### Frontend Components
 #### Components
@@ -325,7 +325,7 @@ Only external service is Google TTS, which is free to use in the initial phase, 
       * requests to get lists of stores of given latitude, longitude, radius
 
 ### Frontend Relations
-![](https://svgshare.com/i/8wG.svg)
+![](https://2.bp.blogspot.com/-IykO-p9kWRE/XBs5LMBDaeI/AAAAAAAAAtQ/KrcHE2QT0Q0ExMIPBLt3hhsRCH4f2yLmACLcBGAs/s1600/relations.png)
    * Dotted lines stand for navigation
    * Solid lines stand for component-service dependencies
 
