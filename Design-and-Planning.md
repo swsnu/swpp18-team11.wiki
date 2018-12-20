@@ -1,5 +1,5 @@
 # Design and Planning Document
-# 20/10/2018 version 1.0
+# 20/12/2018 version 2.0 (Final)
 
 ## System Architecture
 ![](https://svgshare.com/i/8ui.svg)
@@ -363,18 +363,22 @@ Every sprint will have incrementally upgraded version of our product, so we can 
 
  Every members of the team will be in charge of each features below. We will make frontend models components, services and backend models required to build the feature, and share implemented properties with each other.
 
-Page          |Feature         |Difficulties|Time(Days)|Sprints|Assignee|Challenge
+Page          |Feature         |Difficulties|Time(Days)|Sprints|Assignee|Challenge|
 --------------|----------------|------------|----|---|---|--|
-Select Food   |Display categories and menus |1|1|2|유지호
-Specify Order |Adjust quantity of the menu  |1|1|2|이경근
-Select Options|Customize options of the menu|1|0.5|2|이경근
-My Cart	      |Check and edit my cart       |1|1.5|2|유지호
-Payment	      |Payments, send orders to clerk|1|1|2,3|이경근
-Manage Orders |Manage orders, inform customers|2|1.5|2|김알찬
-Sign in	      |Sign in with user account    |1|1|4|-|
-Sign up       |Make new account             |1|1|4|-|
-Select Store  |Choose a store based on location|3|3+|3|-|Geo Query API, Google Map Integration
-My Order      |Check my order’s status      |1|1|4|-|
+Select Food   |Display categories and menus |1|1|2|유지호|
+Specify Order |Adjust quantity of the menu  |1|1|2|이경근|
+Select Options|Customize options of the menu|1|0.5|2|이경근|
+My Cart	      |Check and edit my cart       |1|1.5|2|유지호|
+Payment	      |Payments, send orders to clerk|1|1|2,3|이경근|
+Manage Orders |Manage orders, inform customers|2|1.5|2|김알찬|
+Select Store  |Choose a store based on location|3|3+|3|김알찬|Geo Query API, Google Map Integration|
+My Order      |Check my order’s status      |1|1|4|3|이경근|
+Sign in	      |Sign in with user account    |2|1|4|이경근| |
+Badge         |Display 'best. sale' badges  |1.5|2|4|이경근| |          
+Sign up       |Make new account             |2|1|4|김알찬| |
+CSS           |Make things shiny            |1|3|3-6|유지호|Responsive View|
+
+
 
 ***
 ## Testing Plan
@@ -405,5 +409,6 @@ We use Travis CI for automatic continuous integration test without human interve
 * Rev. 1.00. 2018-10-22
    * initial version
 * Rev. 2.00. 2018-12-20
-   * System Architecture: updated Service
-   * Design Details: updated frontend and backend design details
+   * System Architecture: updated Service picture (add MyCartService)
+   * Design Details: updated frontend and backend design details with added features
+   * Implementation Plans: updated
